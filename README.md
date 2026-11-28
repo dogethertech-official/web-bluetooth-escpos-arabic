@@ -1,43 +1,69 @@
-# Web Bluetooth ESC/POS Driver (`@dogethertech/web-bluetooth-escpos`) + Arabic 1-Bit Rasterization & Egypt ETA e-Receipt Spec
+# Web Bluetooth ESC/POS Arabic & Egypt ETA e-Receipt Helper (`@dogethertech/web-bluetooth-escpos`)
 
-**MIT-Licensed** zero-dependency browser ESC/POS thermal printing library engineered by **[DoGether Tech (`دوجيذر تك`)](https://dogethertech.com/tools/pos-hardware-compatibility)** for Offline-First Web POS (`Sunmi`, `Epson`, `Xprinter`, `Bixolon`, 58mm & 80mm thermal printers).
+Zero-dependency MIT browser driver by **[DoGether Tech (دوجيذر تك)](https://dogethertech.com)** for printing connected **Arabic RTL receipts** over Web Bluetooth ESC/POS (`GS v 0` 1-bit rasterization) and generating deterministic **Egypt ETA e-Receipt SHA-256 UUIDs** without vendor codepage corruption.
 
-- **POS Hardware Compatibility Checker:** [dogethertech.com/tools/pos-hardware-compatibility](https://dogethertech.com/tools/pos-hardware-compatibility)
-- **Egypt ETA Compliance Checker:** [dogethertech.com/tools/eta-compliance-checker](https://dogethertech.com/tools/eta-compliance-checker)
-- **Download Original Script:** [dogethertech.com/resources/web-bluetooth-escpos-driver.js](https://dogethertech.com/resources/web-bluetooth-escpos-driver.js)
+Interactive browser compatibility guide: **[POS Hardware & Browser Thermal Compatibility Matrix](https://dogethertech.com/tools/pos-hardware-compatibility)**
 
 ---
 
-## Why This Exists (The Arabic Thermal Printing & ETA Gap)
+## How do you print connected Arabic RTL text on Web Bluetooth ESC/POS printers without garbled characters?
 
-1. **Connected Arabic Shaping on Legacy Thermal Printers:** Most ESC/POS thermal printers lack reliable native RTL shaping and ship inconsistent `CP864` / `Windows-1256` ROM tables. `printArabicText()` renders RTL Arabic typography onto an offscreen HTML5 Canvas, converts pixels via luminance thresholding to **monochrome 1-bit raster payloads (`GS v 0`)**, and streams 512-byte Bluetooth GATT packets cleanly (`0x18f0` / `0x2af1` services).
-2. **Egypt ETA e-Receipt vs. Saudi ZATCA Separation:**
-   - **Saudi Arabia (ZATCA Phase 2)** encodes TLV Tags inside binary Base64 QR strings ([DoGether ZATCA Checker](https://dogethertech.com/tools/zatca-compliance-checker)).
-   - **Egypt (ETA e-Receipt SDK — `sdk.invoicing.eta.gov.eg`)** computes a **64-char SHA-256 deterministic `uuid`** over recursively serialized **UPPERCASE JSON property keys** and raw stringified values, encoding the live verification HTTPS URL into the QR code (`{portalBaseUrl}/receipts/search/{UUID}/share/{dateTimeIssued}#Total:{totalAmount},IssuerRIN:{issuerRIN}`).
-
-## Included Files (`MIT License`)
-
-- `web-bluetooth-escpos-driver.js` — UMD module exposing `WebBluetoothPrinter` (`connect`, `raw` chunked BLE writer, `printText`, `printArabicText`, `printRasterCanvas`, `printQRCode` Model 2, `openCashDrawer`, `cut`).
-- `eta-receipt-helper.mjs` — Pure Node/ES module implementing `serializeEtaCanonical`, `computeEtaReceiptUuid` (SHA-256), and `buildEtaReceiptQrUrl` (`node:test` verified).
-
-## Quick Start
+Many budget Bluetooth thermal printers lack native CP864/Windows-1256 shaping or drop packets during fast bursts. `WebBluetoothEscPosDriver` renders Arabic strings cleanly in an offscreen HTML5 Canvas using native OS bidirectional shaping, encodes 1-bit raster monochrome (`GS v 0`), and paces BLE GATT writes using deterministic packet chunking (`chunkSize = 100`, `chunkDelayMs = 15`).
 
 ```js
-const printer = new WebBluetoothPrinter({ paperWidthMm: 80, chunkSize: 100, chunkDelayMs: 15 });
+import { WebBluetoothEscPosDriver } from './web-bluetooth-escpos-driver.js';
+
+const printer = new WebBluetoothEscPosDriver({ chunkSize: 100, chunkDelayMs: 15 });
 await printer.connect();
 await printer.init();
-await printer.printArabicText('شركة دوجيذر تك — إيصال مبيعات رقم #1042', { align: 'right', bold: true });
-await printer.printQRCode('https://invoicing.eta.gov.eg/receipts/search/<uuid>/share/<dateTimeIssued>#Total:150.00,IssuerRIN:<rin>');
-await printer.lineFeed(3);
-await printer.cut();
+await printer.printArabicText('دوجيذر تك — إيصال مبيعات ضريبي مبسط', {
+  fontSize: 28,
+  align: 'right',
+  paperWidthPx: 384, // 58mm roll (use 576px for 80mm)
+});
+await printer.feedAndCut(3);
 ```
+
+---
+
+## How does Egypt ETA e-Receipt SHA-256 UUID differ from Saudi ZATCA Phase 2 TLV?
+
+Egyptian Tax Authority (**ETA Law 206/2020**) e-Receipts compute a deterministic **SHA-256 `uuid`** over recursively canonicalized JSON (all object keys uppercased, leaf tokens formatted literally without extra JSON punctuation) rather than binary TLV. By contrast, Saudi **ZATCA** uses **binary Tag-Length-Value (TLV) Base64 QR** (Phase 1) and **UBL 2.1 XML + ECDSA `secp256k1` + PIH/ICV chaining** (Phase 2).
 
 ```js
-import { computeEtaReceiptUuid, buildEtaReceiptQrUrl } from './eta-receipt-helper.mjs';
-const uuid = computeEtaReceiptUuid(receiptWithoutUuid);
-const qrText = buildEtaReceiptQrUrl({ uuid, dateTimeIssued: '2026-11-28T10:30:00Z', totalAmount: '150.00', issuerRin: '123456789' });
+import { buildEtaReceiptQrUrl } from './eta-receipt-helper.mjs';
+
+const qrUrl = buildEtaReceiptQrUrl({
+  portalBaseUrl: 'https://invoicing.eta.gov.eg',
+  receiptUuid: 'A1B2C3...',
+  dateTimeIssued: '2026-11-28T10:30:00Z',
+  totalAmount: 1450.0,
+  issuerRin: '123456789',
+});
 ```
 
-## License
+Compare both statutory implementations live in the browser:
+- **[Egypt ETA e-Invoice & e-Receipt Compliance Checker](https://dogethertech.com/tools/eta-compliance-checker)**
+- **[Saudi ZATCA Phase 2 Fatoora Compliance Checker](https://dogethertech.com/en/tools/zatca-compliance-checker)**
+- **[Technical Study: ZATCA Phase 2 Fatoora Integration](https://dogethertech.com/technical-studies/zatca-phase2-fatoora-integration)**
 
-MIT © [DoGether Tech (`دوجيذر تك`)](https://dogethertech.com/software-company)
+---
+
+## How do you verify tests locally?
+
+Run the built-in Node.js test suite (`Node >= 18`, zero external dev dependencies):
+
+```bash
+npm test
+# Runs: node --test eta-receipt-helper.test.mjs (2/2 passing)
+```
+
+---
+
+## Related Engineering Resources by DoGether Tech (دوجيذر تك)
+
+- **[Offline-First Retail POS Architecture Study](https://dogethertech.com/technical-studies/realtime-pos-offline-first-retail)** — `SQLite WAL` outbox queuing, BLE printing decoupling, and branch outage resilience.
+- **[ETA e-Invoice & e-Receipt API Integration Guide (Egypt)](https://dogethertech.com/blog/eta-einvoice-ereceipt-api-integration-guide-egypt)** — Cloud HSM vs USB Token signing boundaries.
+- **[Free 36-Month Custom vs. SaaS TCO Calculator](https://dogethertech.com/en/tools/tco-calculator)** — Model custom ownership (`0%` platform cut) vs SaaS subscriptions.
+
+Contact: `contact@dogethertech.com` · Website: [https://dogethertech.com](https://dogethertech.com) · License: [MIT](./LICENSE)
