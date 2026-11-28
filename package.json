@@ -1,0 +1,37 @@
+{
+  "name": "@dogethertech/web-bluetooth-escpos",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency Web Bluetooth ESC/POS thermal receipt printer driver with 1-bit Arabic RTL canvas rasterization and Egypt ETA e-Receipt deterministic SHA-256 UUID helper.",
+  "main": "./web-bluetooth-escpos-driver.js",
+  "exports": {
+    ".": "./web-bluetooth-escpos-driver.js",
+    "./eta": "./eta-receipt-helper.mjs"
+  },
+  "scripts": {
+    "test": "node --test eta-receipt-helper.test.mjs"
+  },
+  "keywords": [
+    "escpos",
+    "web-bluetooth",
+    "thermal-printer",
+    "receipt-printer",
+    "arabic-rtl",
+    "egypt-eta",
+    "e-receipt",
+    "pos",
+    "sunmi",
+    "xprinter",
+    "dogether-tech"
+  ],
+  "author": "DoGether Tech <contact@dogethertech.com> (https://dogethertech.com)",
+  "license": "MIT",
+  "homepage": "https://dogethertech.com/tools/pos-hardware-compatibility",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dogethertech-official/web-bluetooth-escpos-arabic.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dogethertech-official/web-bluetooth-escpos-arabic/issues"
+  }
+}
