@@ -66,4 +66,4 @@ npm test
 - **[ETA e-Invoice & e-Receipt API Integration Guide (Egypt)](https://dogethertech.com/blog/eta-einvoice-ereceipt-api-integration-guide-egypt)** — Cloud HSM vs USB Token signing boundaries.
 - **[Free 36-Month Custom vs. SaaS TCO Calculator](https://dogethertech.com/en/tools/tco-calculator)** — Model custom ownership (`0%` platform cut) vs SaaS subscriptions.
 
-Contact: `contact@dogethertech.com` · Website: [https://dogethertech.com](https://dogethertech.com) · License: [MIT](./LICENSE)
+Contact: `dogethertech@gmail.com` · Website: [https://dogethertech.com](https://dogethertech.com) · License: [MIT](./LICENSE)
