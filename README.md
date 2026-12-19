@@ -64,6 +64,8 @@ npm test
 
 - **[Offline-First Retail POS Architecture Study](https://dogethertech.com/technical-studies/realtime-pos-offline-first-retail)** — `SQLite WAL` outbox queuing, BLE printing decoupling, and branch outage resilience.
 - **[ETA e-Invoice & e-Receipt API Integration Guide (Egypt)](https://dogethertech.com/blog/eta-einvoice-ereceipt-api-integration-guide-egypt)** — Cloud HSM vs USB Token signing boundaries.
+- **[Pharmacy Software in Egypt (GS1 DataMatrix 2D + EDA + ETA Law 206/2020)](https://dogethertech.com/pharmacy-software)** — 2D barcode scanning, FEFO expiry control & offline-first checkout.
+- **[npm: `@dogethertech/egypt-eta-ereceipt-hasher`](https://www.npmjs.com/package/@dogethertech/egypt-eta-ereceipt-hasher)** · **[npm: `@dogethertech/zatca-phase2-tlv-validator`](https://www.npmjs.com/package/@dogethertech/zatca-phase2-tlv-validator)**
 - **[Free 36-Month Custom vs. SaaS TCO Calculator](https://dogethertech.com/en/tools/tco-calculator)** — Model custom ownership (`0%` platform cut) vs SaaS subscriptions.
 
-Contact: `dogethertech@gmail.com` · Website: [https://dogethertech.com](https://dogethertech.com) · License: [MIT](./LICENSE)
+Contact: `info@dogethertech.com` · `dogethertech@gmail.com` · Website: [https://dogethertech.com](https://dogethertech.com) · License: [MIT](./LICENSE)
