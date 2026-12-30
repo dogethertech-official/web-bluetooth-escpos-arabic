@@ -68,4 +68,4 @@ npm test
 - **[npm: `@dogethertech/egypt-eta-ereceipt-hasher`](https://www.npmjs.com/package/@dogethertech/egypt-eta-ereceipt-hasher)** · **[npm: `@dogethertech/zatca-phase2-tlv-validator`](https://www.npmjs.com/package/@dogethertech/zatca-phase2-tlv-validator)**
 - **[Free 36-Month Custom vs. SaaS TCO Calculator](https://dogethertech.com/en/tools/tco-calculator)** — Model custom ownership (`0%` platform cut) vs SaaS subscriptions.
 
-Contact: `info@dogethertech.com` · `dogethertech@gmail.com` · Website: [https://dogethertech.com](https://dogethertech.com) · License: [MIT](./LICENSE)
+Contact: `info@dogethertech.com` · Website: [https://dogethertech.com](https://dogethertech.com) · License: [MIT](./LICENSE)
